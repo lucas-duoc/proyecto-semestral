@@ -58,3 +58,12 @@ function delete_user(email) {
   const filtered_users = get_users().filter((user) => user.email !== email);
   save_users(filtered_users);
 }
+
+if (!find_user("admin@admin")) {
+  add_user({
+    name: "Admin",
+    email: "admin@admin",
+    password: "admin",
+    creation_date: new Date(),
+  });
+}
