@@ -13,11 +13,6 @@ function handle_login(event) {
 
   const user = find_user(email);
 
-  if (user.email === "admin@admin") {
-    window.location = "dashboard-users.html";
-    return;
-  }
-
   if (!user) {
     alert("Correo inválido. Intentar nuevamente.");
     return;
@@ -28,7 +23,12 @@ function handle_login(event) {
     return;
   }
 
-  window.location = "home.html";
+  if (user.email === "admin@admin") {
+    window.location = "dashboard-users.html";
+    return;
+  } else {
+    window.location = "home.html";
+  }
 }
 
 login_form.addEventListener("submit", handle_login);
