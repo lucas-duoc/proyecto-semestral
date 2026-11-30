@@ -1,0 +1,35 @@
+body {
+    background-color: #181818;
+    color: white;
+    font-family: Arial;
+}
+
+.contenedor {
+    width: 350px;
+    margin: 80px auto;
+    padding: 25px;
+    background-color: #262626;
+    border-radius: 10px;
+}
+
+h1, h2 {
+    text-align: center;
+    color: orange;
+}
+
+input, select, button {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    box-sizing: border-box;
+}
+
+button {
+    background-color: orange;
+    border: none;
+    cursor: pointer;
+}
+
+a {
+    color: orange;
+}
