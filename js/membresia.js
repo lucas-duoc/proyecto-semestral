@@ -14,10 +14,9 @@ formulario.addEventListener("submit", function (event) {
     // Obtener los valores de los inputs
     const correo = document.getElementById("correo-usuario").value.trim();
     const plan = document.getElementById("tipo-plan").value;
-    const fechaInicio = document.getElementById("fecha-inicio").value;
 
-    // VALIDACIÓN 1: Ningún campo vacio
-    if (correo === "" || plan === "" || fechaInicio === "") {
+    // VALIDACIÓN 1: Ningún campo vacío
+    if (correo === "" || plan === "") {
         alert("Todos los campos son obligatorios.");
         return;
     }
@@ -28,21 +27,10 @@ formulario.addEventListener("submit", function (event) {
         return;
     }
 
-    // VALIDACIÓN 3: La fecha de inicio no puede ser anterior a hoy
-    const hoy = new Date();
-    hoy.setHours(0, 0, 0, 0);
-    const fechaSeleccionada = new Date(fechaInicio + "T00:00:00");
-
-    if (fechaSeleccionada < hoy) {
-        alert("La fecha de inicio no puede ser una fecha pasada.");
-        return;
-    }
-
     // Crear objeto de la membresía
     const nuevaMembresia = {
         correo: correo,
-        plan: plan,
-        fechaInicio: fechaInicio
+        plan: plan
     };
 
     // Guardar en el arreglo y actualizar LocalStorage
@@ -60,7 +48,7 @@ function mostrarMembresias() {
     tabla.innerHTML = "";
 
     if (membresias.length === 0) {
-        tabla.innerHTML = "<tr><td colspan='4'>No hay membresías activas.</td></tr>";
+        tabla.innerHTML = "<tr><td colspan='3'>No hay membresías activas.</td></tr>";
         return;
     }
 
@@ -69,7 +57,6 @@ function mostrarMembresias() {
             <tr>
                 <td>${m.correo}</td>
                 <td>${m.plan}</td>
-                <td>${m.fechaInicio}</td>
                 <td>
                     <button type="button" class="boton-eliminar" onclick="eliminarMembresia(${indice})">
                         Cancelar
