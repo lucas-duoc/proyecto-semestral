@@ -1,80 +1,66 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gimnasio - Membresía</title>
-    <link rel="stylesheet" href="css/membresia.css" />
-  </head>
-  <body>
+    <link rel="stylesheet" href="css/membresia.css">
+</head>
+<body>
     <header>
-      <a href="home.html">
-        <span>Ѫ</span>
-        <span>Gimnasio</span>
-      </a>
-      <nav>
-        <ul>
-          <li><a href="">Inicio</a></li>
-          <li><a href="">Usuarios</a></li>
-          <li><a href="membresia.html">Membresías</a></li>
-          <li><a href="index.html">Cerrar sesión</a></li>
-        </ul>
-      </nav>
+        <a href="home.html">
+            <span>Ѫ</span>
+            <span>Gimnasio</span>
+        </a>
+        <nav>
+            <ul>
+                <li><a href="home.html">Inicio</a></li>
+                <li><a href="membresia.html">Membresía</a></li>
+                <li><a href="profile.html">Perfil</a></li>
+                <li><a href="index.html">Cerrar sesión</a></li>
+            </ul>
+        </nav>
     </header>
 
     <main class="contenedor">
-      <h1>Módulo de Membresía</h1>
+        <h1>Módulo de Membresía</h1>
 
-      <form id="formulario-membresia">
-        <div class="campo">
-          <label for="correo-usuario">Correo del usuario:</label>
-          <input
-            type="email"
-            id="correo-usuario"
-            placeholder="ejemplo@correo.com"
-          />
-        </div>
+        <form id="formulario-membresia">
+            <div class="campo">
+                <label for="correo-usuario">Correo del usuario:</label>
+                <input type="email" id="correo-usuario" placeholder="ejemplo@correo.com">
+            </div>
 
-        <div class="campo">
-          <label for="tipo-plan">Selecciona un Plan:</label>
-          <select id="tipo-plan">
-            <option value="">-- Seleccionar plan --</option>
-            <option value="Plan Mensual ($25.000)">
-              Plan Mensual - $25.000
-            </option>
-            <option value="Plan Trimestral ($65.000)">
-              Plan Trimestral - $65.000
-            </option>
-            <option value="Plan Anual ($200.000)">Plan Anual - $200.000</option>
-          </select>
-        </div>
+            <div class="campo">
+                <label for="tipo-plan">Selecciona un Plan:</label>
+                <select id="tipo-plan">
+                    <option value="">-- Seleccionar plan --</option>
+                    <option value="Plan Mensual ($25.000)">Plan Mensual - $25.000</option>
+                    <option value="Plan Trimestral ($65.000)">Plan Trimestral - $65.000</option>
+                    <option value="Plan Anual ($200.000)">Plan Anual - $200.000</option>
+                </select>
+            </div>
 
-        <div class="campo">
-          <label for="fecha-inicio">Fecha de Inicio:</label>
-          <input type="date" id="fecha-inicio" />
-        </div>
+            <button type="submit">Activar Membresía</button>
+        </form>
 
-        <button type="submit">Activar Membresía</button>
-      </form>
+        <h2>Membresías Registradas</h2>
 
-      <h2>Membresías Registradas</h2>
-
-      <table>
-        <thead>
-          <tr>
-            <th>Correo</th>
-            <th>Plan</th>
-            <th>Fecha Inicio</th>
-            <th>Acción</th>
-          </tr>
-        </thead>
-        <tbody id="tabla-membresias">
-          <!-- Se llena automáticamente con JavaScript -->
-        </tbody>
-      </table>
+        <table>
+            <thead>
+                <tr>
+                    <th>Correo</th>
+                    <th>Plan</th>
+                    <th>Acción</th>
+                </tr>
+            </thead>
+            <tbody id="tabla-membresias">
+                <!-- Se llena automáticamente con JS -->
+            </tbody>
+        </table>
     </main>
 
     <script src="js/storage.js"></script>
     <script src="js/membresia.js"></script>
-  </body>
+</body>
 </html>
