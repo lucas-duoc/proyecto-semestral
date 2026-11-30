@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Módulo de Rutinas - Gimnasio</title>
+    <link rel="stylesheet" href="css/rutina.css">
+</head>
+<body>
+    <header>
+        <a href="home.html">
+            <span>Ѫ</span>
+            <span>Gimnasio</span>
+        </a>
+        <nav>
+            <ul>
+                <li><a href="home.html">Inicio</a></li>
+                <li><a href="rutinas.html">Rutinas</a></li>
+                <li><a href="profile.html">Perfil</a></li>
+                <li><a href="index.html">Cerrar sesión</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="contenedor">
+        <h1>Módulo de Rutinas</h1>
+
+        <form id="formularioRutina">
+            <div class="campo">
+                <label for="nombreRutina">Nombre de la rutina</label>
+                <input type="text" id="nombreRutina" placeholder="Ej: Pecho y tríceps">
+            </div>
+
+            <div class="campo">
+                <label for="ejercicio">Ejercicio</label>
+                <input type="text" id="ejercicio" placeholder="Ej: Press banca">
+            </div>
+
+            <div class="campo">
+                <label for="series">Series</label>
+                <input type="number" id="series" placeholder="Ej: 4">
+            </div>
+
+            <div class="campo">
+                <label for="repeticiones">Repeticiones</label>
+                <input type="number" id="repeticiones" placeholder="Ej: 10">
+            </div>
+
+            <div class="campo">
+                <label for="dia">Día de entrenamiento</label>
+                <select id="dia">
+                    <option value="">Seleccione un día</option>
+                    <option value="Lunes">Lunes</option>
+                    <option value="Martes">Martes</option>
+                    <option value="Miércoles">Miércoles</option>
+                    <option value="Jueves">Jueves</option>
+                    <option value="Viernes">Viernes</option>
+                    <option value="Sábado">Sábado</option>
+                    <option value="Domingo">Domingo</option>
+                </select>
+            </div>
+
+            <button type="submit">Agregar rutina</button>
+        </form>
+
+        <h2>Rutinas registradas</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Rutina</th>
+                    <th>Ejercicio</th>
+                    <th>Series</th>
+                    <th>Repeticiones</th>
+                    <th>Día</th>
+                    <th>Acción</th>
+                </tr>
+            </thead>
+            <tbody id="tablaRutinas">
+                <!-- Se puebla dinámicamente -->
+            </tbody>
+        </table>
+    </main>
+
+    <script src="js/storage.js"></script>
+    <script src="js/rutina.js"></script>
+</body>
+</html>
