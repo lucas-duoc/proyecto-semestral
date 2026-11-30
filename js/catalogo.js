@@ -36,7 +36,7 @@ function obtenerReservas() {
 }
 
 function obtenerProductosDisponibles() {
-    return obtenerInventario().filter(item => item.categoria !== "Máquinas" && item.cantidad > 0);
+    return obtenerInventario().filter(item => item.cantidad > 0);
 }
 
 
@@ -107,9 +107,9 @@ function guardarReserva(event) {
     const idProducto = campoProducto.value;
     const cantidad = Number(campoCantidad.value);
 
-    const usuarios = get_user_list();
-    const usuarioExiste = usuarios.some(user => user.email === email);
-    if (!usuarioExiste) {
+    // find_user viene de storage.js: devuelve el usuario o undefined si no existe
+    const usuario = find_user(email);
+    if (!usuario) {
         alert("Ese correo no pertenece a un usuario registrado.");
         return;
     }
