@@ -4,6 +4,19 @@ body {
     font-family: Arial;
 }
 
+#resultado {
+    display: none;
+    background-color: #383838;
+    padding: 15px;
+    margin-top: 20px;
+    margin-bottom: 15px;
+    border-radius: 5px;
+}
+
+#resultado h3 {
+    color: orange;
+}
+
 .contenedor {
     width: 350px;
     margin: 80px auto;
