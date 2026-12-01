@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asistencia - Neo Goku Fit</title>
+    <link rel="stylesheet" href="dashboard-styles.css">
+    <link rel="stylesheet" href="asistencia.css">
+</head>
+<body>
+
+    <nav class="sidebar">
+        <a href="index.html" class="navbar-brand">
+            <span class="navbar-icon">Ѫ</span>
+            <span class="navbar-text">Neo Goku Fit</span>
+        </a>
+
+        <ul class="sidebar-menu">
+            <li><a href="home.html">Inicio</a></li>
+            <li><a href="dashboard-users.html">Usuarios</a></li>
+            <li><a href="asistencia.html">Asistencia</a></li>
+            <li><a href="historial-asistencia.html">Ver historial</a></li>
+            <li><a href="index.html">Cerrar sesión</a></li>
+        </ul>
+    </nav>
+
+    <main class="asistencia-main">
+
+        <h1>Registrar asistencia</h1>
+
+        <p>Selecciona un usuario e ingresa su horario.</p>
+
+        <div class="asistencia-layout">
+
+            <section class="panel">
+
+                <h2>Lista de usuarios</h2>
+
+                <input type="search" id="buscar-usuario"
+                       placeholder="Buscar usuario">
+
+                <div id="lista-usuarios" class="lista-usuarios"></div>
+
+            </section>
+
+            <section class="panel">
+
+                <h2>Usuario seleccionado</h2>
+
+                <div id="usuario-seleccionado">
+                    Selecciona un usuario.
+                </div>
+
+                <div id="zona-asistencia" hidden>
+
+                    <form id="form-asistencia">
+
+                        <label for="hora-ingreso">Hora de ingreso</label>
+                        <input type="time" id="hora-ingreso">
+
+                        <label for="hora-salida">Hora de salida</label>
+                        <input type="time" id="hora-salida">
+
+                        <button type="submit" id="guardar-asistencia">
+                            Guardar asistencia
+                        </button>
+
+                    </form>
+
+                    <p id="mensaje-asistencia"></p>
+
+                    <a href="historial-asistencia.html">
+                        Ver historial de asistencias
+                    </a>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <script src="js/storage.js"></script>
+    <script src="asistencia.js"></script>
+
+</body>
+</html>
