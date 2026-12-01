@@ -1,24 +1,25 @@
-// Obtener elementos del DOM
+// 1. Obtener elementos del DOM
 const formulario = document.getElementById("formulario-membresia");
 const tabla = document.getElementById("tabla-membresias");
 
-// Recuperar membresías guardadas en LocalStorage
+// 2. Recuperar membresías guardadas en LocalStorage
 let membresias = JSON.parse(localStorage.getItem("membresiasGuardadasXD")) || [];
 
-// Mostrar membresías al cargar la página
+// 3. Mostrar membresías al cargar la página por primera vez
 mostrarMembresias();
 
+// 4. Evento submit para el formulario
 formulario.addEventListener("submit", function (event) {
     event.preventDefault();
 
-    // Obtener los valores de los inputs
+    // Obtener y limpiar valores de los inputs
     const correo = document.getElementById("correo-usuario").value.trim();
     const plan = document.getElementById("tipo-plan").value;
 
-    // VALIDACIÓN 1: Ningún campo vacío
-    if (correo === "" || plan === "") {
-        alert("Todos los campos son obligatorios.");
-        return;
+    // VALIDACIÓN 1: Verificar que ningún campo esté vacío
+    if (!correo || !plan) {
+        alert("Por favor, completa todos los campos obligatorios.");
+        return; // Detiene la ejecución si falta algún campo
     }
 
     // VALIDACIÓN 2: El correo debe corresponder a un usuario registrado
@@ -39,11 +40,12 @@ formulario.addEventListener("submit", function (event) {
 
     alert("¡Membresía activada exitosamente!");
 
-    // Limpiar formulario y refrescar tabla
+    
     formulario.reset();
     mostrarMembresias();
 });
 
+// 5. Funciones auxiliares (Renderizado y Eliminación)
 function mostrarMembresias() {
     tabla.innerHTML = "";
 
